@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-712-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic7120Cybera",
+  "ontologySha256": "6fb0589537e3b298a936c218622436f4dfe88ed4c03f372cfd7060c1147f61b2",
+  "ontologyMetadataSha256": "2b229eb8b3b86586ab94ce9c6a59afe11a85612eae3010078c1de588c49cd010",
+  "sdkTreeSha256": "b3e1dde36eba5780e9bf37abfc64560d315e06dcb8a36db4c722a52a66d013a0",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c0cc3fd97ab5a2d60ab38d395d6768010a4961f3c17220c82ccc9ed7bbca098b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "41ec8a8913bb8bfcce72f58fe07e716a4fde3e554b075eb4f273b417dbfaf195"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "06268cc0e7486d838de25d6f91b25a8a525f4d5d2e0a0c2650949ac6af23c468"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceAssurancePhase.ts",
+      "sha256": "cf4a53a31a6ccd09737de338ddef07369667c59a271f25250f53cd4806670f9d"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernanceDecision.ts",
+      "sha256": "934e00cddbf18c16a633a7ac00aa24e5e21b36c5adfb735b08c01e6e284f9e84"
+    },
+    {
+      "path": "sdk/ontology/actions/completeCertificationReadiness.ts",
+      "sha256": "983a5a4140e61bc02e97767286b8eeeca5046f7535ebb289c3e4a3f70831c754"
+    },
+    {
+      "path": "sdk/ontology/actions/generateSoftwareBillOfMaterials.ts",
+      "sha256": "1b7d4a2e537dd5af023137b77eb187e9bf3574bd34e628cd5dd7bfb208746326"
+    },
+    {
+      "path": "sdk/ontology/actions/openAssuranceEngagement.ts",
+      "sha256": "b9b5ca50c7a226e6900f07195d80c0f97c146eea23f1a3a5892e3d6b09948f69"
+    },
+    {
+      "path": "sdk/ontology/actions/recordVulnerabilityFinding.ts",
+      "sha256": "cbc98ba867107ca457675a28a37f57466fc84b94e5b34e619b190b684d34fc07"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b14eb985d76f75da291a646509686f4127dd3d9f53e78a304eb5262f62e5865e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f0d936bec13141d783e0fd6d87071e9e4e7dc3d9c78a2767c2571aa3a7946fee"
+    },
+    {
+      "path": "sdk/ontology/objects/AssuranceEngagement.ts",
+      "sha256": "38696a86d8bb5718d066ce4b776dbade325dfe2aa0d2e0e7651aec3c0d5184c7"
+    },
+    {
+      "path": "sdk/ontology/objects/AssurancePhase.ts",
+      "sha256": "ba7226f63ab1ef9cde82c1913f8304e65e437ae429a1db4b3163d6b035d8ba7c"
+    },
+    {
+      "path": "sdk/ontology/objects/CertificationReadinessAssessment.ts",
+      "sha256": "691319b9e635984af9830f548d82da9cb7474d2b97ebd2dae25763be4aa9f838"
+    },
+    {
+      "path": "sdk/ontology/objects/IntegrityGovernanceRecord.ts",
+      "sha256": "a504a5e3f003a296f587e62dc92584bac36abad726895ceeccf1d07902a3fcc1"
+    },
+    {
+      "path": "sdk/ontology/objects/SoftwareBillOfMaterials.ts",
+      "sha256": "0a09571c4c7b027904e0c18565cee0f6d68dda6c073f29d47be6d28c40f458e9"
+    },
+    {
+      "path": "sdk/ontology/objects/VulnerabilityFinding.ts",
+      "sha256": "1bc68efb0c389a31f04f006be7a5a366e117dfe3f64083aa56a85e95b52f23c0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
