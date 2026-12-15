@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7120-cyberassurance
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cyberassuranceisic7120.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7120-cyberassurance")
+  (:iri-base "https://itonami.cloud/ns/cyberassurance-isic-7120#")
+
+  (class :cyberassurance-isic-7120/AssuranceEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:cyberassurance-isic-7120/DomainGovernedArtifact])
+    (:primary-key :cyberassurance-isic-7120/entityId)
+    (:required [:cyberassurance-isic-7120/entityId :cyberassurance-isic-7120/engagementCode :cyberassurance-isic-7120/targetSystemName :cyberassurance-isic-7120/assessmentScope :cyberassurance-isic-7120/frameworkCode :cyberassurance-isic-7120/status :cyberassurance-isic-7120/startedAt])
+    (:invariant "No assurance artifact may be finalized without a corresponding IntegrityGovernanceRecord bearing an approval decision.")
+    (:meaning "Independent governance layer that seals LLM-assisted assurance outputs behind human approval and append-only audit logging."))
+
+  (class :cyberassurance-isic-7120/VulnerabilityFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:cyberassurance-isic-7120/DomainGovernedArtifact])
+    (:primary-key :cyberassurance-isic-7120/entityId)
+    (:required [:cyberassurance-isic-7120/entityId :cyberassurance-isic-7120/advisoryId :cyberassurance-isic-7120/severityScore :cyberassurance-isic-7120/affectedComponent :cyberassurance-isic-7120/isRemediated :cyberassurance-isic-7120/discoveredAt :cyberassurance-isic-7120/remediatedAt])
+    (:invariant "An AssuranceEngagement's assessmentScope must not span multiple distinct worker boundaries without explicit governance approval.")
+    (:meaning "Validates that the engagement scope can be drawn without cutting through a single worker boundary, preventing over-broad attestation."))
+
+  (class :cyberassurance-isic-7120/SoftwareBillOfMaterials
+    (:extends [:kotoba/Resource])
+    (:implements [:cyberassurance-isic-7120/DomainGovernedArtifact])
+    (:primary-key :cyberassurance-isic-7120/entityId)
+    (:required [:cyberassurance-isic-7120/entityId :cyberassurance-isic-7120/sbomFormat :cyberassurance-isic-7120/componentCount :cyberassurance-isic-7120/generatedAt :cyberassurance-isic-7120/isSigned :cyberassurance-isic-7120/sourceRepository])
+    (:invariant "Only framework codes present in the registry may be referenced in an AssuranceEngagement or CertificationReadinessAssessment.")
+    (:meaning "Maintains the authoritative list of recognized assurance schemes and their official status, preventing fabricated criteria."))
+
+  (class :cyberassurance-isic-7120/IntegrityGovernanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cyberassurance-isic-7120/DomainGovernedArtifact])
+    (:primary-key :cyberassurance-isic-7120/entityId)
+    (:required [:cyberassurance-isic-7120/entityId :cyberassurance-isic-7120/governanceAction :cyberassurance-isic-7120/actorIdentity :cyberassurance-isic-7120/rationale :cyberassurance-isic-7120/recordedAt :cyberassurance-isic-7120/isImmutable])
+    (:invariant "A CertificationReadinessAssessment targeting an operating-effectiveness framework must not cite design-only evidence as control satisfaction")
+    (:meaning "Enforces that design evidence is never used to opine on operating effectiveness, maintaining the distinction between framework opinions."))
+
+  (class :cyberassurance-isic-7120/CertificationReadinessAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:cyberassurance-isic-7120/DomainGovernedArtifact])
+    (:primary-key :cyberassurance-isic-7120/entityId)
+    (:required [:cyberassurance-isic-7120/entityId :cyberassurance-isic-7120/targetCertification :cyberassurance-isic-7120/controlCount :cyberassurance-isic-7120/gapCount :cyberassurance-isic-7120/readinessScore :cyberassurance-isic-7120/assessedAt])
+    (:invariant "Every SoftwareBillOfMaterials must have a non-empty sourceRepository and a recorded generatedAt timestamp.")
+    (:meaning "Tracks the full provenance chain of SBOM artifacts from source repository through generation and signing."))
+
+  (class :cyberassurance-isic-7120/AssurancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:cyberassurance-isic-7120/DomainGovernedArtifact])
+    (:primary-key :cyberassurance-isic-7120/entityId)
+    (:required [:cyberassurance-isic-7120/entityId :cyberassurance-isic-7120/phaseName :cyberassurance-isic-7120/sequenceOrder :cyberassurance-isic-7120/isCurrent :cyberassurance-isic-7120/enteredAt :cyberassurance-isic-7120/exitedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A discrete phase within an assurance engagement lifecycle, tracking progression through planning, evidence collection, analysis, and reporting."))
+
+  (relation :cyberassurance-isic-7120/engagementContainsFinding
+    (:from :cyberassurance-isic-7120/AssuranceEngagement)
+    (:to :cyberassurance-isic-7120/VulnerabilityFinding)
+    (:foreign-key :cyberassurance-isic-7120/entityId))
+
+  (relation :cyberassurance-isic-7120/engagementProducesSbom
+    (:from :cyberassurance-isic-7120/AssuranceEngagement)
+    (:to :cyberassurance-isic-7120/SoftwareBillOfMaterials)
+    (:foreign-key :cyberassurance-isic-7120/entityId))
+
+  (relation :cyberassurance-isic-7120/engagementHasPhase
+    (:from :cyberassurance-isic-7120/AssuranceEngagement)
+    (:to :cyberassurance-isic-7120/AssurancePhase)
+    (:foreign-key :cyberassurance-isic-7120/entityId))
+
+  (relation :cyberassurance-isic-7120/findingGovernedByRecord
+    (:from :cyberassurance-isic-7120/VulnerabilityFinding)
+    (:to :cyberassurance-isic-7120/IntegrityGovernanceRecord)
+    (:foreign-key :cyberassurance-isic-7120/entityId))
+
+  (relation :cyberassurance-isic-7120/engagementIncludesReadiness
+    (:from :cyberassurance-isic-7120/AssuranceEngagement)
+    (:to :cyberassurance-isic-7120/CertificationReadinessAssessment)
+    (:foreign-key :cyberassurance-isic-7120/entityId))
+
+  (action :cyberassurance-isic-7120/open-assurance-engagement
+    (:target :cyberassurance-isic-7120/AssuranceEngagement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new cybersecurity assurance engagement with defined scope, framework, and target system."))
+
+  (action :cyberassurance-isic-7120/record-vulnerability-finding
+    (:target :cyberassurance-isic-7120/VulnerabilityFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a newly identified vulnerability with advisory reference, severity score, and affected component details."))
+
+  (action :cyberassurance-isic-7120/generate-software-bill-of-materials
+    (:target :cyberassurance-isic-7120/SoftwareBillOfMaterials)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a signed SBOM artifact from the engagement's component inventory using the specified format."))
+
+  (action :cyberassurance-isic-7120/approve-governance-decision
+    (:target :cyberassurance-isic-7120/IntegrityGovernanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable approval record to the audit ledger for a governance action on an assurance artifact."))
+
+  (action :cyberassurance-isic-7120/complete-certification-readiness
+    (:target :cyberassurance-isic-7120/CertificationReadinessAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes a certification readiness assessment by computing the composite readiness score and recording gaps."))
+
+  (action :cyberassurance-isic-7120/advance-assurance-phase
+    (:target :cyberassurance-isic-7120/AssurancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the engagement to the next phase, closing the current phase and opening the subsequent one."))
+
+)
