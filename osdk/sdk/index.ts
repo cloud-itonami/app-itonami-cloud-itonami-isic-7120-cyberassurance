@@ -1,23 +1,16 @@
-export {
-  advanceAssurancePhase,
-  approveGovernanceDecision,
-  completeCertificationReadiness,
-  generateSoftwareBillOfMaterials,
-  openAssuranceEngagement,
-  recordVulnerabilityFinding,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AssuranceEngagement,
-  AssurancePhase,
-  CertificationReadinessAssessment,
-  IntegrityGovernanceRecord,
-  SoftwareBillOfMaterials,
-  VulnerabilityFinding,
+  RepositoryAnchor,
+  Isic7120ConceptNode,
+  Isic7120CrosswalkEdge,
+  Isic7120Receipt,
+  Isic7120SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

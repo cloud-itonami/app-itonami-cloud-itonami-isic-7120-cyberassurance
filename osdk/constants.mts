@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-7120-cyberassurance" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-712-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.cyberassuranceisic7120" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic7120cyberassurance" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic7120Cybera" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Cybersecurity Assurance Integrity Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 7120 cybersecurity assurance operations covering certification readiness, vulnerability assessment, SBOM production, and integrity governance over LLM-assisted assurance workfl" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/cyberassurance-isic-7120-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-7120 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-7120: cloud-itonami-isic-7120-cyberassurance" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic7120CyberassuranceToRepositoryAnchor",
+    "fromObject": "Isic7120SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic7120CyberassuranceToCanonicalParent",
+    "fromObject": "Isic7120SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-7120-cyberassurance-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "AssuranceEngagement": "entityId",
-  "VulnerabilityFinding": "entityId",
-  "SoftwareBillOfMaterials": "entityId",
-  "IntegrityGovernanceRecord": "entityId",
-  "CertificationReadinessAssessment": "entityId",
-  "AssurancePhase": "entityId"
+  "Isic7120SchemeEntry": "schemeEntryId",
+  "Isic7120ConceptNode": "conceptNodeId",
+  "Isic7120CrosswalkEdge": "crosswalkEdgeId",
+  "Isic7120Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "open-assurance-engagement": {
-    "objectType": "AssuranceEngagement",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic7120SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "record-vulnerability-finding": {
-    "objectType": "VulnerabilityFinding",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic7120ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "generate-software-bill-of-materials": {
-    "objectType": "SoftwareBillOfMaterials",
-    "primaryKey": "entityId"
-  },
-  "approve-governance-decision": {
-    "objectType": "IntegrityGovernanceRecord",
-    "primaryKey": "entityId"
-  },
-  "complete-certification-readiness": {
-    "objectType": "CertificationReadinessAssessment",
-    "primaryKey": "entityId"
-  },
-  "advance-assurance-phase": {
-    "objectType": "AssurancePhase",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic7120CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
