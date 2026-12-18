@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-isic-7120-cyberassurance
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.isic7120cyberassurance.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7120-cyberassurance")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7310)
+    (:md/sha256 "7bc30afe0f01a71f6fbb01a6e4ca0a70ab972962a647704ebba8759cd0b5e7a6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 831)
+    (:md/sha256 "de35fe90ce9927cb3bbe042a777e06a05c485ad399e34a7e8b74966d7b4adf81"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 3308)
+    (:md/sha256 "a168d77c8d9299e51bfab76e92f1d51f689094b6a569ff3a36cc877f13cce4e4"))
+
+)

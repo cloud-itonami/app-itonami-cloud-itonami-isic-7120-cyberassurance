@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AssuranceEngagement } from './AssuranceEngagement.js';
-import type { IntegrityGovernanceRecord } from './IntegrityGovernanceRecord.js';
+import type { Isic7120ConceptNode } from './Isic7120ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace VulnerabilityFinding {
+export namespace Isic7120CrosswalkEdge {
   export type PropertyKeys =
-    | 'advisoryId'
-    | 'affectedComponent'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'discoveredAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRemediated'
-    | 'remediatedAt'
-    | 'severityScore'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly engagement: $SingleLinkAccessor<AssuranceEngagement>;
-    readonly governanceRecords: IntegrityGovernanceRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic7120ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisoryId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly advisoryId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AffectedComponent'
+     *   display name: 'ConceptNodeId'
      */
-    readonly affectedComponent: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,21 +58,15 @@ export namespace VulnerabilityFinding {
     /**
      *   property status: active
      *
-     *   display name: 'DiscoveredAt'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly discoveredAt: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace VulnerabilityFinding {
     /**
      *   property status: active
      *
-     *   display name: 'IsRemediated'
+     *   display name: 'MappingRelation'
      */
-    readonly isRemediated: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RemediatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly remediatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace VulnerabilityFinding {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<VulnerabilityFinding, VulnerabilityFinding.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7120CrosswalkEdge, Isic7120CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VulnerabilityFinding.Props = keyof VulnerabilityFinding.Props,
-  > = $Osdk.Instance<VulnerabilityFinding, OPTIONS, K>;
+    K extends keyof Isic7120CrosswalkEdge.Props = keyof Isic7120CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic7120CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VulnerabilityFinding.Props = keyof VulnerabilityFinding.Props,
+    K extends keyof Isic7120CrosswalkEdge.Props = keyof Isic7120CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface VulnerabilityFinding extends $ObjectTypeDefinition {
+export interface Isic7120CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'VulnerabilityFinding';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic7120CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: VulnerabilityFinding.ObjectSet;
-    props: VulnerabilityFinding.Props;
-    linksType: VulnerabilityFinding.Links;
-    strictProps: VulnerabilityFinding.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'VulnerabilityFinding';
-    description: 'A discrete security vulnerability identified during an assurance engagement, linked to advisory databases and severity classifications.';
-    displayName: 'Vulnerability Finding';
+    objectSet: Isic7120CrosswalkEdge.ObjectSet;
+    props: Isic7120CrosswalkEdge.Props;
+    linksType: Isic7120CrosswalkEdge.Links;
+    strictProps: Isic7120CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic7120CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-7120 concepts to external registries.';
+    displayName: 'ISIC-7120 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,30 @@ export interface VulnerabilityFinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      engagement: $ObjectMetadata.Link<AssuranceEngagement, false>;
-      governanceRecords: $ObjectMetadata.Link<IntegrityGovernanceRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic7120ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisoryId'
+       *   display name: 'CanonicalTargetId'
        */
-      advisoryId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AffectedComponent'
+       *   display name: 'ConceptNodeId'
        */
-      affectedComponent: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,21 +193,15 @@ export interface VulnerabilityFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DiscoveredAt'
+       *   display name: 'CrosswalkEdgeId'
        */
-      discoveredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface VulnerabilityFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRemediated'
+       *   display name: 'MappingRelation'
        */
-      isRemediated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RemediatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      remediatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface VulnerabilityFinding extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.VulnerabilityFinding';
+    rid: 'ri.Isic7120CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const VulnerabilityFinding = {
+export const Isic7120CrosswalkEdge = {
   type: 'object',
-  apiName: 'VulnerabilityFinding',
+  apiName: 'Isic7120CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.VulnerabilityFinding',
+    rid: 'ri.Isic7120CrosswalkEdge',
   },
-} satisfies VulnerabilityFinding & { internalDoNotUseMetadata: { rid: string } } as VulnerabilityFinding;
+} satisfies Isic7120CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic7120CrosswalkEdge;
